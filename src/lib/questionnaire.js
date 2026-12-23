@@ -121,6 +121,7 @@ const FIN = [
   { id: 'f2', type: 'nps', obligatoire: true, titre: 'Sur une échelle de 0 à 10, recommanderiez-vous le CDL à un proche ?' },
   { id: 'f3', type: 'choix', obligatoire: true, titre: 'Sur quel point devrions-nous progresser en priorité ?', aide: 'Un seul choix.' },
   { id: 'f4', type: 'texte', obligatoire: false, titre: 'Si vous pouviez changer une seule chose au CDL, ce serait…' },
+  { id: 'nom', type: 'nom', obligatoire: false, titre: 'Votre nom et prénom', aide: 'Facultatif. Il nous aide à donner suite à votre avis.' },
   { id: 'f5', type: 'recontact', obligatoire: false, titre: 'Accepteriez-vous d’être recontacté(e) dans quelques semaines pour nous dire si les choses se sont améliorées ?' },
 ]
 

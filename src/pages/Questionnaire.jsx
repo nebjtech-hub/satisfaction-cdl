@@ -41,7 +41,7 @@ export default function Questionnaire() {
       let suivant = { ...prev, [id]: valeur }
       // Changement de parcours : on efface les réponses de l'autre parcours.
       if (id === 'parcours' && prev.parcours && prev.parcours !== valeur) {
-        suivant = { parcours: valeur, f1: prev.f1, f2: prev.f2, f4: prev.f4, f5: prev.f5, telephone: prev.telephone }
+        suivant = { parcours: valeur, f1: prev.f1, f2: prev.f2, f4: prev.f4, f5: prev.f5, telephone: prev.telephone, nom: prev.nom }
       }
       return suivant
     })
@@ -93,6 +93,7 @@ export default function Questionnaire() {
       f4: (rep.f4 || '').trim().slice(0, 2000) || null,
       f5: rep.f5 === 'oui' ? true : rep.f5 === 'non' ? false : null,
       telephone: rep.f5 === 'oui' ? normaliserTelephone(rep.telephone) : null,
+      nom: (rep.nom || '').trim().replace(/\s+/g, ' ').slice(0, 120) || null,
       duree_secondes: debut.current ? Math.min(86400, Math.round((Date.now() - debut.current) / 1000)) : null,
     }
     IDS_PARCOURS[p].forEach((id) => { ligne[id] = rep[id] })
@@ -323,6 +324,27 @@ function Champ({ q, rep, repondre, onValider }) {
           onChange={(e) => repondre(q.id, e.target.value, false)}
         />
         <p className="mt-1 text-right text-xs text-cdl-gris">{(valeur || '').length} / 2000</p>
+      </div>
+    )
+  }
+
+  if (q.type === 'nom') {
+    return (
+      <div>
+        <label htmlFor="nom" className="sr-only">{q.titre}</label>
+        <input
+          id="nom"
+          autoFocus
+          type="text"
+          autoComplete="name"
+          autoCapitalize="words"
+          maxLength={120}
+          className="champ"
+          placeholder="Ex. Marie Nzé"
+          value={valeur || ''}
+          onChange={(e) => repondre(q.id, e.target.value, false)}
+          onKeyDown={(e) => e.key === 'Enter' && onValider()}
+        />
       </div>
     )
   }
