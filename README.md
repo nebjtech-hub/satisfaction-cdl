@@ -26,7 +26,9 @@ Sécurité : le public peut uniquement déposer une réponse (RLS + droits par c
 3. Site configuration > Environment variables :
    - `VITE_SUPABASE_URL` = `https://tsbbtzhmzfufdnyyozit.supabase.co`
    - `VITE_SUPABASE_PUBLISHABLE_KEY` = `sb_publishable__JUBMBfl-6kX9bnNSeKUcA_t0MUDGmK`
-4. Une fois en ligne : `/admin` > « Liens et QR codes » pour télécharger les QR codes (ils utilisent l'adresse du site déployé).
+   - `VITE_PUBLIC_URL` = adresse définitive du site (ex. `https://satisfaction-cdl.netlify.app`)
+4. Une fois en ligne : `/admin` > « Liens et QR codes » pour télécharger les QR codes.
+   Les QR codes encodent `VITE_PUBLIC_URL` : fixer l'adresse définitive (nom Netlify ou domaine personnalisé) **avant** d'imprimer.
 
 ## 3. Développement local
 

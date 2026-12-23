@@ -34,6 +34,8 @@ export const CANAUX = {
   accueil: { label: 'Accueil', parcours: 'consultation', support: 'QR code à l’accueil' },
   salle_attente: { label: 'Salle d’attente', parcours: 'consultation', support: 'QR code en salle d’attente' },
   caisse: { label: 'Caisse', parcours: 'consultation', support: 'QR code à la caisse' },
+  chambre: { label: 'Chambre', parcours: 'sejour', support: 'QR code en chambre' },
+  tablette: { label: 'Tablette', parcours: null, support: 'Tablette mise à disposition sur place' },
   sortie: { label: 'Document de sortie', parcours: 'sejour', support: 'QR code sur le document de sortie' },
   sms: { label: 'SMS après la sortie', parcours: 'sejour', support: 'Lien envoyé par SMS le lendemain de la sortie' },
   direct: { label: 'Lien direct', parcours: null, support: 'Lien sans canal précisé' },

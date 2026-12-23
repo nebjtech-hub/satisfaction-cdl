@@ -25,6 +25,7 @@ export default function Volontaires({ rows }) {
                 <th className="px-4 py-3 font-medium">Date</th>
                 <th className="px-4 py-3 font-medium">Parcours</th>
                 <th className="px-4 py-3 font-medium">Canal</th>
+                <th className="px-4 py-3 font-medium">Nom</th>
                 <th className="px-4 py-3 font-medium">Téléphone</th>
                 <th className="px-4 py-3 text-right font-medium">F1</th>
                 <th className="px-4 py-3 font-medium">Priorité F3</th>
@@ -34,8 +35,9 @@ export default function Volontaires({ rows }) {
               {liste.map((r) => (
                 <tr key={r.id} className="border-t border-cdl-ligne">
                   <td className="px-4 py-3 tabular-nums">{fmtDate(r.created_at)}</td>
-                  <td className="px-4 py-3">{PARCOURS[r.parcours]}</td>
+                  <td className="px-4 py-3">{r.parcours === 'sejour' && r.nuitee === false ? 'Ambulatoire' : PARCOURS[r.parcours]}</td>
                   <td className="px-4 py-3">{libelleCanal(r.canal)}</td>
+                  <td className="px-4 py-3">{r.nom || '—'}</td>
                   <td className="px-4 py-3 font-medium tabular-nums"><a className="text-cdl-cielfonce underline-offset-2 hover:underline" href={`tel:${r.telephone}`}>{r.telephone}</a></td>
                   <td className="px-4 py-3 text-right tabular-nums">{r.f1}/5</td>
                   <td className="px-4 py-3">{libelleTheme(r.f3)}</td>
